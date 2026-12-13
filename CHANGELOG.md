@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move pull-request validation to Woodpecker: Dockerfile lint, build-only runtime and devcontainer image checks, and Windows and macOS checkout checks join the existing gate. Hosted CI, Source lint and PR Docker jobs are removed; GitHub keeps GHCR publication, Pages deployment and a manual development-environment fallback. The README badge now shows Woodpecker status.
+
 - Reject symlinks hidden by parent-path normalization before reading inputs or publishing outputs.
 - Reject symlinked configuration and manifest paths. Use regular files for these inputs; dangling default-config links now report an error.
 

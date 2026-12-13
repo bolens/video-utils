@@ -14,13 +14,15 @@ The image uses digest-pinned Debian 13 and distribution runtime packages.
 Package versions resolve at build time. Rebuild with `--pull --no-cache` to pick
 up package security updates, and review base digest updates separately.
 The published image targets Linux amd64. Other Linux architectures may build
-from this Dockerfile, but are not validated by the current CI.
+from this Dockerfile, but are not validated by the current CI. Woodpecker lints
+the Dockerfile and builds the image without pushing on PRs that change its inputs.
 
 ## Published images
 
 Main pushes build, test and publish `ghcr.io/bolens/video-utils:latest` and
-`ghcr.io/bolens/video-utils:sha-<full-commit>`. PRs and the weekly scheduled check
-build and test only. The publication job tests the exact local image it pushes.
+`ghcr.io/bolens/video-utils:sha-<full-commit>`. Manual dispatch
+rebuilds, tests and republishes `main`. The publication job tests the exact
+local image it pushes.
 No host tools, release tags or personal access tokens are installed by the image.
 Use a registry digest for deployment pinning because tags can move.
 

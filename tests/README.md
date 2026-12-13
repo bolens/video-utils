@@ -6,7 +6,7 @@
 
 Video tests exercise container remuxing, encoders, transforms, stream reports, corruption, and parallel poster generation.
 
-Without either `ffmpeg` or `ffprobe`, the video functional suite is skipped. Missing encoders cause failures when their fixture or operation runs. The unittest report names every skip. CI installs the core dependencies and retains the report as an artifact. Tests require no personal media and perform no network enrichment.
+Without either `ffmpeg` or `ffprobe`, the video functional suite is skipped. Missing encoders cause failures when their fixture or operation runs. The unittest report names every skip. Woodpecker's Python 3.11 and 3.14 steps install the core dependencies and keep the report in the job log. Tests require no personal media and perform no network enrichment.
 
 Shared regression tests also cover direct manifest-response round trips, malformed and ambiguous manifests, size-filtered duplicate hashing, and bounded batch submission with stable result ordering.
 
@@ -23,4 +23,5 @@ A two-audio-track MP4 remux fixture checks every compressed packet payload and p
 `make test-docker` builds the runtime image and tests disposable bind-mounted
 fixtures, non-root ownership, read-only root operation and CLI failure behavior.
 It requires Docker and host Python 3.11+. `CONTAINER_ENGINE=podman` uses rootless
-Podman locally. Docker CI runs this target on every PR and main push.
+Podman locally. The GitHub Docker publish job runs this target on main pushes,
+weekly and on dispatch; Woodpecker only builds the image on PRs.
