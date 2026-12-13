@@ -61,7 +61,7 @@ source release tag. PR jobs never publish packages.
 
 ## Woodpecker validation
 
-The locked Linux native `devenv test`, explicit Python 3.11/3.14 compatibility
+The locked Linux native `devenv test`, explicit Python 3.11/3.15 compatibility
 lanes, pinned source/workflow policy, Dockerfile lint and build-only image checks
 run on Woodpecker, with Windows and macOS checkout checks in separate workflows.
 See the [transition contract](docs/woodpecker-transition.md) for required

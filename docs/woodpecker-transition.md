@@ -4,14 +4,14 @@
 
 Woodpecker owns pull-request and main validation. The protected workflow
 [`.woodpecker/woodpecker.yml`](../.woodpecker/woodpecker.yml) runs the locked Linux
-`devenv test`, explicit Python 3.11 and 3.14 compatibility steps, source and
+`devenv test`, explicit Python 3.11 and 3.15 compatibility steps, source and
 workflow policy, Dockerfile lint, and build-only runtime and devcontainer image
 checks. Each pinned Debian Trixie image
 asserts its interpreter version before running `make PYTHON=python3 check test-all`.
 Test subprocesses resolve the same image interpreter. Fixtures receive private
 HOME/XDG/TMPDIR paths; no host library or Docker socket is mounted.
 
-`bash scripts/ci/check-python.sh 3.11` (or `3.14`) is the lane entrypoint. It
+`bash scripts/ci/check-python.sh 3.11` (or `3.15`) is the lane entrypoint. It
 requires the real domain backend before invoking tests, so a missing core tool
 cannot silently turn the functional suite into a skip. Existing optional format
 or codec skips remain visible in unittest output. Native job logs retain the
@@ -20,11 +20,16 @@ private temporary report and environment on success or failure.
 
 Both compatibility lanes install and require real `ffmpeg` and `ffprobe`; missing encoders remain explicit test or operation failures.
 
+The Python and policy steps install ShellCheck 0.12.0 from the checksum-verified
+upstream release with `bash scripts/ci/install-shellcheck.sh`, because Debian
+Trixie packages an older release. Local checks, hooks and CI then report the
+same diagnostics.
+
 `bash scripts/ci/check-policy.sh` runs the same pinned shared maintained-source
 policy as the retired hosted Source lint workflow, followed by actionlint 1.7.12 and
-zizmor 1.29.0 with offline medium-severity/medium-confidence thresholds. It
-fetches immutable tooling revision `7603518f305fb76f7bb1b9979f2692521f633b82`, uses
-Ruff 0.15.20 and its locked Node dependencies, and removes invocation-owned
+zizmor 1.33.1 with offline medium-severity/medium-confidence thresholds. It
+fetches immutable tooling revision `cbe2f2d4e393819c9041853aee2b055807fec90d`, uses
+Ruff 0.17.7 and its locked Node dependencies, and removes invocation-owned
 tooling, caches and the Python environment. Checks are credential-free.
 
 ## Repository CI groups
@@ -42,7 +47,7 @@ for local reproduction and Woodpecker execution:
 | `validate` / development | `development-environment` | `devenv test` |
 | `validate` / source and workflow policy | `source-and-workflow-policy` | `bash scripts/ci/check-policy.sh` |
 | `test` / Python 3.11 | `test-python-3-11` | `bash scripts/ci/check-python.sh 3.11` |
-| `test` / Python 3.14 | `test-python-3-14` | `bash scripts/ci/check-python.sh 3.14` |
+| `test` / Python 3.15 | `test-python-3-15` | `bash scripts/ci/check-python.sh 3.15` |
 | `validate` / containers | `container-lint` | `hadolint --failure-threshold warning Dockerfile` (and `.devcontainer/Dockerfile`) |
 | `validate` / runtime image | `runtime-image` (Docker inputs changed, or manual) | `make docker-build` |
 | `validate` / devcontainer image | `devcontainer-image` (`.devcontainer/**` changed, or manual) | `docker build .devcontainer` |
