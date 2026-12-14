@@ -32,10 +32,11 @@ class CheckoutPortability(unittest.TestCase):
         cls.env = os.environ.copy()
         for variable, directory in {
             "HOME": "home", "XDG_CONFIG_HOME": "config", "XDG_CACHE_HOME": "cache",
-            "XDG_DATA_HOME": "data", "TMPDIR": "tmp",
+            "XDG_DATA_HOME": "data", "XDG_STATE_HOME": "state",
+            "XDG_RUNTIME_DIR": "runtime", "TMPDIR": "tmp",
         }.items():
             path = base / directory
-            path.mkdir()
+            path.mkdir(mode=0o700)
             cls.env[variable] = str(path)
 
     def command(self, *args):

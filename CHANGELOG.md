@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Move pull-request validation to Woodpecker: Dockerfile lint, build-only runtime and devcontainer image checks, and Windows and macOS checkout checks join the existing gate. Hosted CI, Source lint and PR Docker jobs are removed; GitHub keeps GHCR publication, Pages deployment and a manual development-environment fallback. The README badge now shows Woodpecker status.
+- Update pinned tooling: the newest CI lane moves from Python 3.14 to 3.15 (3.11 stays the minimum), CI and the devcontainer install ShellCheck 0.12.0 from the verified upstream release, Ruff 0.17.7, zizmor 1.33.1, Nix 2.36.0, Node 26 for the policy step, refreshed image digests, and current shared tooling and devenv locks.
+
 - Reject symlinks hidden by parent-path normalization before reading inputs or publishing outputs.
 - Reject symlinked configuration and manifest paths. Use regular files for these inputs; dangling default-config links now report an error.
 

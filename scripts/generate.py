@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "lib"))
 import core
 
+# Woodpecker repository ids for the README status badge.
+WOODPECKER_IDS = {"archiving-utils": 20, "image-utils": 18, "video-utils": 19}
+
 DETAILS = {
     "archiving-utils": dict(
         label="ARCHIVE / FIELD INDEX",
@@ -102,7 +105,7 @@ def generate():
     )
     files[Path("README.md")] = f"""# {suite}
 
-[![CI](https://github.com/bolens/{suite}/actions/workflows/ci.yml/badge.svg)](https://github.com/bolens/{suite}/actions/workflows/ci.yml)
+[![CI](https://woodpecker.bolens.dev/api/badges/{WOODPECKER_IDS[suite]}/status.svg)](https://woodpecker.bolens.dev/repos/{WOODPECKER_IDS[suite]})
 
 {d["intro"]}
 

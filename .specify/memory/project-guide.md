@@ -30,8 +30,8 @@ Read `docs/requirements.md` for exact runtime/delegate requirements and
 `tests/README.md` for the unit and functional boundaries. CI covers Python
 3.11 and 3.14. Record unavailable optional codecs/delegates honestly.
 
-The checked site is published through the existing Pages workflow after main
-CI succeeds. Firmware, live infrastructure, and personal libraries are not
+The checked site is published through the Pages workflow when a main push
+changes `site/`; Woodpecker's `make check` verifies it before merge. Firmware, live infrastructure, and personal libraries are not
 validation environments. Follow `RELEASING.md` for protected squash merges.
 
 ## Spec Kit workflow

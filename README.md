@@ -1,6 +1,6 @@
 # video-utils
 
-[![CI](https://github.com/bolens/video-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/bolens/video-utils/actions/workflows/ci.yml)
+[![CI](https://woodpecker.bolens.dev/api/badges/19/status.svg)](https://woodpecker.bolens.dev/repos/19)
 
 Remux containers, encode viewing copies, inspect streams, and find picture or audio faults. Batch operations for the life of a video library.
 
