@@ -95,6 +95,8 @@ GitHub retains only what needs GitHub itself or a host Woodpecker lacks:
   images and mac01 has no Nix yet; dispatch it for devenv, devcontainer or
   Nix-lock changes until mac01 gets Nix.
 - Spec Kit, auto-assignment and Dependabot remain forge-only automation.
+- [Pull request labels](../.github/workflows/pr-labeler.yml) label
+  same-repository pull requests by changed area from `.github/labeler.yml`.
 
 This change creates no release tag or product version. Recover through a
 corrective or revert PR without changing media.
